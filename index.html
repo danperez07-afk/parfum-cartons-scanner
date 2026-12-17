@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f6f3ef" />
+    <link rel="icon" href="data:," />
+    <title>Stock Parfum</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="page">
+      <header class="topbar">
+        <a class="brand" href="./" aria-label="Stock Parfum, accueil">
+          <span class="brand-mark" aria-hidden="true">SP</span>
+          <span>Stock <strong>Parfum</strong></span>
+        </a>
+        <button id="sign-out" class="button button-quiet hidden" type="button">Déconnexion</button>
+      </header>
+
+      <section id="setup-screen" class="panel setup-screen hidden">
+        <p class="eyebrow">Configuration requise</p>
+        <h1>Connecte la base de données</h1>
+        <p>Ajoute l’URL du projet Supabase et sa clé publique dans <code>config.js</code>, puis recharge cette page.</p>
+      </section>
+
+      <section id="auth-screen" class="panel auth-screen hidden">
+        <p class="eyebrow">Espace de stock partagé</p>
+        <h1>Connexion</h1>
+        <p class="muted">Utilisez le même compte sur les appareils qui partagent le stock.</p>
+        <form id="auth-form" class="stack">
+          <label for="email">Adresse e-mail</label>
+          <input id="email" name="email" type="email" autocomplete="email" required />
+          <label for="password">Mot de passe</label>
+          <input id="password" name="password" type="password" autocomplete="current-password" minlength="6" required />
+          <button id="sign-in" class="button button-primary" type="submit">Se connecter</button>
+        </form>
+        <p id="auth-message" class="message" role="status"></p>
+      </section>
+
+      <section id="app-screen" class="hidden">
+        <div class="intro">
+          <div>
+            <p class="eyebrow">Gestion des cartons</p>
+            <h1>Scanner un carton</h1>
+            <p class="muted">Chaque lecture ajoute un carton à l’historique et retrouve sa marque et sa quantité.</p>
+          </div>
+          <div class="total-card">
+            <span id="scan-count">—</span>
+            <small>cartons scannés</small>
+          </div>
+        </div>
+
+        <section class="panel scan-panel" aria-label="Scanner un code-barres">
+          <div class="scan-actions">
+            <button id="start-camera" class="button button-primary" type="button">Ouvrir la caméra</button>
+            <span class="muted">ou utiliser un lecteur USB / saisir le code</span>
+          </div>
+          <video id="camera-video" class="camera hidden" playsinline muted></video>
+          <form id="scan-form" class="scan-form">
+            <label class="sr-only" for="barcode-input">Code-barres du carton</label>
+            <input id="barcode-input" name="barcode" type="text" inputmode="numeric" autocomplete="off" placeholder="Scanne ou saisis le code-barres" required />
+            <button class="button button-secondary" type="submit">Valider</button>
+          </form>
+          <p id="scan-message" class="message" role="status"></p>
+        </section>
+
+        <section class="panel catalog-panel">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">Références reconnues</p>
+              <h2>Catalogue</h2>
+            </div>
+            <label class="button button-secondary file-button">
+              Importer CSV
+              <input id="catalog-file" type="file" accept=".csv,text/csv" />
+            </label>
+          </div>
+          <p class="muted">CSV attendu : <code>code_barres;marque;quantite</code> (ou <code>barcode,brand,quantity</code>).</p>
+          <form id="product-form" class="product-form">
+            <input name="barcode" type="text" placeholder="Code-barres" aria-label="Code-barres" required />
+            <input name="brand" type="text" placeholder="Marque" aria-label="Marque" required />
+            <input name="quantity" type="number" min="1" step="1" placeholder="Flacons / carton" aria-label="Flacons par carton" required />
+            <button class="button button-secondary" type="submit">Ajouter</button>
+          </form>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Code-barres</th><th>Marque</th><th>Flacons / carton</th></tr></thead>
+              <tbody id="catalog-rows"><tr><td colspan="3" class="empty">Chargement…</td></tr></tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="panel history-panel">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">Journal de réception</p>
+              <h2>Derniers scans</h2>
+            </div>
+            <button id="export-scans" class="button button-secondary" type="button">Exporter CSV</button>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Date et heure</th><th>Code-barres</th><th>Marque</th><th>Flacons</th></tr></thead>
+              <tbody id="history-rows"><tr><td colspan="4" class="empty">Chargement…</td></tr></tbody>
+            </table>
+          </div>
+        </section>
+      </section>
+      <footer>Stock Parfum · Les données sont enregistrées dans votre projet Supabase.</footer>
+    </main>
+    <script src="./config.js"></script>
+    <script type="module" src="./app.js"></script>
+  </body>
+</html>
