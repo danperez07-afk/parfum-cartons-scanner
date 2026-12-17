@@ -28,6 +28,10 @@ python3 -m http.server 8000
 
 Ouvre ensuite `http://localhost:8000` sur l’ordinateur. Pour un téléphone, héberge le contenu du dépôt sur un service web en HTTPS (par exemple Netlify) puis ouvre son URL. La caméra requiert HTTPS, sauf sur `localhost`.
 
+### Publication GitHub Pages
+
+Le workflow du dépôt publie automatiquement les fichiers de l’application à chaque mise à jour de `main`. Dans **Settings → Pages**, choisis **GitHub Actions** comme source de publication. Après le premier déploiement, l’application sera disponible à l’adresse `https://danperez07-afk.github.io/parfum-cartons-scanner/`.
+
 Connecte-toi avec l’utilisateur créé dans Supabase. Le bouton **Importer CSV** accepte les colonnes `code_barres;marque;quantite` ou `barcode,brand,quantity`. Chaque ligne représente un type de carton et son nombre de flacons. Les références peuvent aussi être ajoutées une par une dans l’application.
 
 **Lecture des codes :** la caméra fonctionne dans les navigateurs qui prennent en charge `BarcodeDetector` (par exemple Chrome sur Android). Si ce n’est pas disponible, utilise un lecteur USB/Bluetooth qui saisit le code comme un clavier, ou le champ de saisie manuel.
