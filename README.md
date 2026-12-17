@@ -7,16 +7,7 @@ Application web adaptée au téléphone pour scanner des cartons, retrouver leur
 1. Crée un projet gratuit sur [Supabase](https://supabase.com/dashboard). Le projet et les données restent dans ton compte.
 2. Dans **SQL Editor**, colle et exécute [`supabase/schema.sql`](./supabase/schema.sql). Cela crée le catalogue et l’historique, avec des règles qui réservent les données aux utilisateurs connectés.
 3. Dans **Authentication → Users**, crée un utilisateur et un mot de passe. Dans **Authentication → Settings**, désactive les inscriptions publiques. Pour partager les données, utilise ce même compte sur les appareils de ton père.
-4. Dans **Project Settings → API**, copie le **Project URL** et la clé **anon / publishable** (jamais la clé `service_role`). Colle-les dans `config.js` :
-
-   ```js
-   window.APP_CONFIG = {
-     supabaseUrl: "https://TON-PROJET.supabase.co",
-     supabaseAnonKey: "TA-CLE-PUBLIQUE",
-   };
-   ```
-
-   Le lien du projet/base de données se trouve dans le tableau de bord Supabase. Le Project URL à copier dans la configuration est également affiché dans **Project Settings → API**.
+4. Dans **Project Settings → API**, copie le **Project URL** et la clé **anon / publishable** (jamais la clé `service_role`). À la première ouverture de l’application, saisis ces deux valeurs dans le formulaire de connexion à Supabase. Elles sont enregistrées uniquement dans le navigateur utilisé ; recommence sur chaque appareil.
 
 ## Lancer l’application
 

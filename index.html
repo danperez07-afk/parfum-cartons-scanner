@@ -21,7 +21,15 @@
       <section id="setup-screen" class="panel setup-screen hidden">
         <p class="eyebrow">Configuration requise</p>
         <h1>Connecte la base de données</h1>
-        <p>Ajoute l’URL du projet Supabase et sa clé publique dans <code>config.js</code>, puis recharge cette page.</p>
+        <p>Saisis l’URL du projet et sa clé publique Supabase. Ils seront enregistrés uniquement dans ce navigateur.</p>
+        <form id="setup-form" class="stack">
+          <label for="supabase-url">Project URL</label>
+          <input id="supabase-url" type="url" placeholder="https://ton-projet.supabase.co" required />
+          <label for="supabase-key">Clé anon / publishable</label>
+          <input id="supabase-key" type="text" autocomplete="off" required />
+          <button class="button button-primary" type="submit">Connecter</button>
+        </form>
+        <p id="setup-message" class="message" role="status"></p>
       </section>
 
       <section id="auth-screen" class="panel auth-screen hidden">

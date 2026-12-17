@@ -1,4 +1,8 @@
-const config = window.APP_CONFIG ?? {};
+let config = window.APP_CONFIG ?? {};
+if (!config.supabaseUrl || !config.supabaseAnonKey) {
+  const savedConfig = localStorage.getItem("APP_CONFIG");
+  if (savedConfig) config = JSON.parse(savedConfig);
+}
 const screens = {
   setup: document.querySelector("#setup-screen"),
   auth: document.querySelector("#auth-screen"),
@@ -229,6 +233,19 @@ async function enterApp() {
 
 if (!config.supabaseUrl || !config.supabaseAnonKey) {
   showScreen("setup");
+  document.querySelector("#setup-form").addEventListener("submit", (event) => {
+    event.preventDefault();
+    const supabaseUrl = document.querySelector("#supabase-url").value.trim();
+    const supabaseAnonKey = document.querySelector("#supabase-key").value.trim();
+    try {
+      if (new URL(supabaseUrl).protocol !== "https:") throw new Error("L’URL Supabase doit commencer par https://.");
+      if (!supabaseAnonKey) throw new Error("Saisis la clé publique anon/publishable.");
+      localStorage.setItem("APP_CONFIG", JSON.stringify({ supabaseUrl, supabaseAnonKey }));
+      window.location.reload();
+    } catch (error) {
+      setMessage(document.querySelector("#setup-message"), error.message, true);
+    }
+  });
 } else {
   const { createClient } = await import("https://esm.sh/@supabase/supabase-js@2");
   supabase = createClient(config.supabaseUrl, config.supabaseAnonKey);
